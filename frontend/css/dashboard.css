@@ -1,0 +1,441 @@
+/* ==========================================================================
+   AutoSure AI - Normal User Dark Apple Glass Dashboard & Recommendations
+   ========================================================================== */
+
+.user-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(10, 13, 21, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  color: #f8fafc;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+.user-navbar-inner {
+  width: 94%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 8px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.user-navbar .brand-mark {
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.user-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.user-nav-link {
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.user-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.user-nav-link.active {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.28), rgba(255, 255, 255, 0.12));
+  color: #ffffff;
+  border-color: rgba(147, 197, 253, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.user-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  padding: 8px 13px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.profile-trigger:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.profile-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 240px;
+  background: rgba(12, 16, 26, 0.96);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  display: none;
+  z-index: 600;
+}
+
+.profile-dropdown.open {
+  display: block;
+}
+
+.profile-dropdown-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 6px;
+}
+
+.profile-dropdown-header strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.profile-dropdown-header span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: none;
+  color: #e2e8f0;
+  font-size: 0.89rem;
+  font-weight: 600;
+  background: transparent;
+  box-shadow: none;
+  justify-content: flex-start;
+}
+
+.profile-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+
+.profile-dropdown-item.logout-item {
+  color: var(--status-red);
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 11px;
+  border-radius: 0 0 11px 11px;
+}
+
+/* Main Page Container */
+.page-container {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 28px 56px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Scanner Layout */
+.scanner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+  margin-bottom: 30px;
+}
+
+.scanner-grid .card {
+  padding: 32px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.image-preview-box {
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.image-preview-thumb {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background-color: #0b0e16;
+}
+
+.plate-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+
+.plate-input-row input {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.quick-demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.chip-btn:hover {
+  background: rgba(96, 165, 250, 0.22);
+  color: #ffffff;
+}
+
+/* Verification Result Card */
+.result-summary-banner {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(16px);
+  margin-bottom: 22px;
+}
+
+.result-summary-banner.status-insured {
+  background-color: rgba(34, 197, 94, 0.11);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.result-summary-banner.status-expiring {
+  background-color: rgba(249, 115, 22, 0.11);
+  border-color: rgba(251, 146, 60, 0.35);
+}
+
+.result-summary-banner.status-expired {
+  background-color: rgba(239, 68, 68, 0.11);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.result-summary-banner.status-norecord {
+  background-color: rgba(148, 163, 184, 0.11);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.result-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.result-meta-item {
+  background: rgba(9, 12, 19, 0.62);
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-meta-item span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.result-meta-item strong {
+  display: block;
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+/* Insurer Recommendation Cards (20 Indian Companies) */
+.recommendations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+}
+
+.recommendations-header h3 {
+  color: #ffffff;
+}
+
+.insurers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 16px;
+}
+
+.insurer-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(16, 21, 32, 0.7) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.insurer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-md);
+  border-color: rgba(125, 211, 252, 0.38);
+}
+
+.insurer-rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.insurer-rank-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.insurer-csr {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--status-green);
+}
+
+.insurer-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.insurer-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-ice);
+}
+
+.insurer-price small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.insurer-coverage {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.csv-reco-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--glass-border);
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../" />
+  <title>Contact Us – AutoSure AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/history.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="../dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="../dashboard.html" class="user-nav-link">Home</a>
+        <a href="premium-calculator.html" class="user-nav-link">Premium Calculator</a>
+        <a href="health-score.html" class="user-nav-link">Health Score</a>
+        <a href="history.html" class="user-nav-link">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button type="button" id="profileMenuTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="../dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Contact Us</h1>
+        <p>Have questions or feedback about AutoSure AI? Send us a message using the demo form below.</p>
+      </div>
+    </div>
+
+    <section class="contact-grid">
+      <article class="card">
+        <h2 class="card-title" style="margin-bottom:14px;">Send a Message</h2>
+        <div id="contactFeedback" class="alert-box hidden" role="status"></div>
+
+        <form id="contactForm" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" placeholder="Full Name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="contactSubject">Subject *</label>
+            <input type="text" id="contactSubject" placeholder="How can we help?" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary btn-lg">Submit Message</button>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">AutoSure AI Demo Support</h2>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:16px;">
+          This contact interface validates your inputs with JavaScript and simulates message submission
+          locally in your browser without a backend server.
+        </p>
+
+        <div class="calc-breakdown-list" style="margin-bottom:0;">
+          <div class="calc-breakdown-row">
+            <span>Demo Support Email</span>
+            <strong>support@autosure.ai</strong>
+          </div>
+          <div class="calc-breakdown-row">
+            <span>Portal Mode</span>
+            <strong>Frontend Demo Only</strong>
+          </div>
+          <div class="calc-breakdown-row">
+            <span>Storage</span>
+            <strong>Browser localStorage</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/profile.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const session = AutoSure.requireUser();
+      if (!session) return;
+
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      if (session.name) nameInput.value = session.name;
+      if (session.email) emailInput.value = session.email;
+
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('contactFeedback');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        feedback.classList.add('hidden');
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const subject = document.getElementById('contactSubject').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+
+        if (name.length < 2) {
+          feedback.className = 'alert-box alert-error';
+          feedback.textContent = 'Please enter your name (at least 2 characters).';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          feedback.className = 'alert-box alert-error';
+          feedback.textContent = 'Please enter a valid email address.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        if (subject.length < 3) {
+          feedback.className = 'alert-box alert-error';
+          feedback.textContent = 'Please enter a subject (at least 3 characters).';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        if (message.length < 10) {
+          feedback.className = 'alert-box alert-error';
+          feedback.textContent = 'Please enter a message of at least 10 characters.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        const existing = AutoSure.readJSON(AutoSure.STORAGE_KEYS.CONTACT_MESSAGES, []);
+        existing.unshift({
+          id: 'MSG-' + Date.now(),
+          name,
+          email,
+          subject,
+          message,
+          sentAt: new Date().toISOString()
+        });
+        AutoSure.writeJSON(AutoSure.STORAGE_KEYS.CONTACT_MESSAGES, existing.slice(0, 30));
+
+        feedback.className = 'alert-box alert-success';
+        feedback.textContent =
+          'Demo Success: Your message has been validated and saved locally in browser storage. Thank you for contacting AutoSure AI!';
+        feedback.classList.remove('hidden');
+        document.getElementById('contactSubject').value = '';
+        document.getElementById('contactMessage').value = '';
+        AutoSure.showToast('Message submitted (demo)!', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

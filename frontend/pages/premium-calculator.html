@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../" />
+  <title>Premium Calculator – AutoSure AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/calculator.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="../dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="../dashboard.html" class="user-nav-link">Home</a>
+        <a href="premium-calculator.html" class="user-nav-link active">Premium Calculator</a>
+        <a href="health-score.html" class="user-nav-link">Health Score</a>
+        <a href="history.html" class="user-nav-link">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button type="button" id="profileMenuTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="../dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Insurance Premium Calculator</h1>
+        <p>Estimate annual motor insurance costs using simple illustrative formulas.</p>
+      </div>
+      <span class="demo-pill">Illustrative Estimate Only</span>
+    </div>
+
+    <div class="alert-box alert-warning">
+      <strong>Disclaimer:</strong> Calculated values are approximate frontend estimates for educational
+      and planning purposes only. They are not official insurance quotations or proof of active coverage.
+    </div>
+
+    <section class="calculator-layout">
+      <article class="card">
+        <h2 class="card-title" style="margin-bottom:16px;">Vehicle &amp; Coverage Details</h2>
+        <div id="calcFormError" class="alert-box alert-error hidden"></div>
+
+        <form id="premiumCalcForm" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="calcVehicleType">Vehicle Type</label>
+            <select id="calcVehicleType">
+              <option value="Car">Car</option>
+              <option value="Bike">Bike</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calcFuelType">Fuel Type</label>
+            <select id="calcFuelType">
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="CNG">CNG</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calcVehicleAge">Vehicle Age (Years)</label>
+            <input type="number" id="calcVehicleAge" min="0" max="30" value="3" required />
+          </div>
+
+          <div class="form-group">
+            <label for="calcEngineCc">Engine Capacity (cc / kW)</label>
+            <input type="number" id="calcEngineCc" min="50" max="6000" value="1197" required />
+          </div>
+
+          <div class="form-group">
+            <label for="calcVehicleIdv">Vehicle IDV / Value (₹)</label>
+            <input type="number" id="calcVehicleIdv" min="10000" step="5000" value="550000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="calcInsuranceType">Insurance Type</label>
+            <select id="calcInsuranceType">
+              <option value="Comprehensive">Comprehensive</option>
+              <option value="Third Party">Third Party</option>
+              <option value="Own Damage">Own Damage</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width" style="flex-direction:row;gap:12px;flex-wrap:wrap;margin-top:6px;">
+            <button type="submit" class="btn btn-primary btn-lg">Calculate</button>
+            <button type="button" id="calcResetBtn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card">
+        <div id="calcPlaceholder" class="empty-state-box">
+          <div class="empty-state-icon">🧮</div>
+          <h3 style="color:var(--dark-brown);">Ready to Estimate</h3>
+          <p class="card-subtitle">Enter your vehicle parameters and click <strong>Calculate</strong> to view the premium breakdown.</p>
+        </div>
+
+        <div id="calcResultBox" class="hidden">
+          <div class="calc-summary-box">
+            <span>Estimated Total Annual Premium</span>
+            <div class="calc-total-amount" id="calcTotalDisplay">₹0</div>
+            <span id="calcPlanSubtitle">Comprehensive</span>
+          </div>
+
+          <div class="calc-breakdown-list">
+            <div class="calc-breakdown-row">
+              <span>Estimated Base Premium</span>
+              <strong id="calcBaseDisplay">₹0</strong>
+            </div>
+            <div class="calc-breakdown-row">
+              <span>Add-on Charges (Zero Dep / RSA Est.)</span>
+              <strong id="calcAddonsDisplay">₹0</strong>
+            </div>
+            <div class="calc-breakdown-row">
+              <span>Illustrative Tax (18% GST)</span>
+              <strong id="calcTaxDisplay">₹0</strong>
+            </div>
+            <div class="calc-breakdown-row total-row">
+              <span>Estimated Total Premium</span>
+              <strong id="calcGrandTotalDisplay">₹0</strong>
+            </div>
+          </div>
+
+          <button type="button" id="calcDownloadBtn" class="btn btn-dark" style="width:100%;">
+            ⬇ Download Report
+          </button>
+
+          <h3 style="margin-top:22px;color:var(--dark-brown);font-size:1rem;">
+            Sample Company Comparisons (Illustrative Demo)
+          </h3>
+          <div id="calcComparisonsGrid" class="comparison-grid"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/calculator.js"></script>
+</body>
+</html>

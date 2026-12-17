@@ -1,0 +1,171 @@
+/* ==========================================================================
+   AutoSure AI - Responsive Breakpoints & Touch Rules
+   ========================================================================== */
+
+.landing-wrapper .demo-disclaimer-footer {
+  max-width: 1200px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.admin-content > .card[style*="max-width"] {
+  max-width: 1040px !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 1024px) {
+  .calculator-layout,
+  .health-layout,
+  .contact-grid,
+  .admin-two-col,
+  .scanner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .scanner-grid .card,
+  .role-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .user-navbar-inner,
+  .page-container,
+  .landing-wrapper,
+  .auth-container,
+  .admin-content {
+    width: 94%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .card,
+  .role-card,
+  .auth-card,
+  .scanner-grid .card,
+  .calculator-layout > .card,
+  .health-layout > .card,
+  .contact-grid > .card {
+    padding: 22px;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  .user-nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: rgba(10, 13, 21, 0.94);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--shadow-md);
+  }
+
+  .user-nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .role-grid,
+  .form-grid,
+  .health-insights-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .user-navbar-inner,
+  .page-container,
+  .landing-wrapper,
+  .auth-container,
+  .admin-content {
+    width: 94%;
+    padding: 20px 12px 40px;
+  }
+
+  .user-navbar-inner {
+    padding: 0 8px;
+  }
+
+  .card,
+  .role-card,
+  .auth-card,
+  .scanner-grid .card,
+  .calculator-layout > .card,
+  .health-layout > .card,
+  .contact-grid > .card {
+    padding: 22px;
+  }
+
+  .admin-topbar {
+    padding: 12px 16px;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .plate-input-row,
+  .role-actions {
+    flex-direction: column;
+  }
+
+  /* Disable mouse-following glow effects on mobile */
+  button::before,
+  .btn::before,
+  input[type="submit"]::before,
+  input[type="button"]::before,
+  .card::after,
+  .auth-card::after,
+  .role-card::after,
+  .kpi-card::after,
+  .insurer-card::after,
+  .guide-step-card::after,
+  .comparison-card::after {
+    display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  button::before,
+  .btn::before,
+  input[type="submit"]::before,
+  input[type="button"]::before,
+  .card::after,
+  .auth-card::after,
+  .role-card::after,
+  .kpi-card::after,
+  .insurer-card::after,
+  .guide-step-card::after,
+  .comparison-card::after {
+    display: none !important;
+  }
+}

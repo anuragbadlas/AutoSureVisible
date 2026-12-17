@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../../" />
+  <title>Manual Vehicle Entry – AutoSure AI Admin</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <a href="../../admin-dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+      <span class="admin-role-tag">Admin Dataset Portal</span>
+
+      <nav class="admin-nav">
+        <a href="../../admin-dashboard.html" class="admin-nav-link">📊 Dashboard</a>
+        <a href="dataset-upload.html" class="admin-nav-link">📁 Upload CSV Dataset</a>
+        <a href="manual-entry.html" class="admin-nav-link active">✍️ Manual Vehicle Entry</a>
+        <a href="image-upload.html" class="admin-nav-link">📷 Upload Vehicle Image</a>
+        <a href="vehicle-records.html" class="admin-nav-link">🚘 Vehicle Records</a>
+        <a href="statistics.html" class="admin-nav-link">📈 Dataset Statistics</a>
+      </nav>
+
+      <div class="admin-nav-logout">
+        <button type="button" class="btn admin-logout-btn" data-admin-logout>🚪 Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn">☰ Menu</button>
+          <div>
+            <strong>Manual Vehicle Entry</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);" id="adminSessionName">Administrator</div>
+          </div>
+        </div>
+        <a href="vehicle-records.html" class="btn btn-secondary btn-sm">View All Records</a>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1 id="manualEntryHeading">Manual Vehicle Entry</h1>
+            <p>
+              Add or update a vehicle record manually. Insurance status is automatically calculated from
+              the expiry date to prevent status mismatches.
+            </p>
+          </div>
+        </div>
+
+        <section class="card" style="max-width:860px;">
+          <div id="manualEntryFeedback" class="alert-box hidden" role="status"></div>
+
+          <form id="manualVehicleForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="manualVehicleNumber">Vehicle Registration Number *</label>
+              <input
+                type="text"
+                id="manualVehicleNumber"
+                placeholder="e.g., MH12AB1234"
+                style="text-transform:uppercase;"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="manualVehicleType">Vehicle Type *</label>
+              <select id="manualVehicleType" required>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="manualRegStatus">Registration Status *</label>
+              <select id="manualRegStatus" required>
+                <option value="Registered">Registered</option>
+                <option value="Unregistered">Unregistered</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="manualInsStatus">Insurance Status (Reference)</label>
+              <select id="manualInsStatus">
+                <option value="Insured">Insured</option>
+                <option value="Expiring Soon">Expiring Soon</option>
+                <option value="Expired">Expired</option>
+                <option value="No Record Found">No Record Found</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="manualExpiryDate">Insurance Expiry Date</label>
+              <input type="date" id="manualExpiryDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="manualPolicyNumber">Policy Number (Optional)</label>
+              <input type="text" id="manualPolicyNumber" placeholder="e.g., POL-HDFC-908123" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="manualInsurerName">Insurance Company (Optional)</label>
+              <input type="text" id="manualInsurerName" placeholder="e.g., HDFC ERGO General Insurance" />
+            </div>
+
+            <div class="form-group full-width">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="manualUnverifiedCheck" style="width:auto;" />
+                <span>Mark insurance information as unavailable / unverified (No Record Found)</span>
+              </label>
+            </div>
+
+            <div class="form-group full-width" id="manualStatusPreview"></div>
+
+            <div class="form-group full-width" style="flex-direction:row;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-lg">Save Vehicle</button>
+              <button type="reset" class="btn btn-secondary">Clear Form</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../../js/admin-auth.js"></script>
+  <script src="../../js/manual-entry.js"></script>
+</body>
+</html>

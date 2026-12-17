@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140">
+  <rect width="420" height="140" rx="18" fill="#0B0F19" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+  <rect x="16" y="16" width="388" height="108" rx="12" fill="#131926" stroke="rgba(125,211,252,0.35)" stroke-width="2"/>
+  <rect x="26" y="26" width="44" height="88" rx="8" fill="#1E293B"/>
+  <text x="48" y="76" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#7DD3FC" text-anchor="middle">IND</text>
+  <text x="236" y="84" font-family="Consolas, monospace" font-size="38" font-weight="bold" fill="#F8FAFC" text-anchor="middle" letter-spacing="3">MH12AB1234</text>
+</svg>

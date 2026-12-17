@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="./" />
+  <title>Admin Dashboard – AutoSure AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <a href="admin-dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+      <span class="admin-role-tag">Admin Dataset Portal</span>
+
+      <nav class="admin-nav">
+        <a href="admin-dashboard.html" class="admin-nav-link active">📊 Dashboard</a>
+        <a href="pages/admin/dataset-upload.html" class="admin-nav-link">📁 Upload CSV Dataset</a>
+        <a href="pages/admin/manual-entry.html" class="admin-nav-link">✍️ Manual Vehicle Entry</a>
+        <a href="pages/admin/image-upload.html" class="admin-nav-link">📷 Upload Vehicle Image</a>
+        <a href="pages/admin/vehicle-records.html" class="admin-nav-link">🚘 Vehicle Records</a>
+        <a href="pages/admin/statistics.html" class="admin-nav-link">📈 Dataset Statistics</a>
+      </nav>
+
+      <div class="admin-nav-logout">
+        <button type="button" class="btn admin-logout-btn" data-admin-logout>🚪 Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn">☰ Menu</button>
+          <div>
+            <strong>Admin Dataset Management</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);" id="adminSessionName">Administrator</div>
+          </div>
+        </div>
+        <span class="demo-pill">DEMO DATA • Shared localStorage</span>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Dataset Overview</h1>
+            <p>Maintain, update, and verify the shared vehicle registration and insurance dataset used by Normal Users.</p>
+          </div>
+          <div class="quick-actions-grid">
+            <a href="pages/admin/dataset-upload.html" class="btn btn-primary btn-sm">+ Upload Kaggle CSV</a>
+            <a href="pages/admin/manual-entry.html" class="btn btn-dark btn-sm">+ Manual Entry</a>
+            <a href="pages/admin/image-upload.html" class="btn btn-secondary btn-sm">+ Image Entry</a>
+            <a href="pages/admin/vehicle-records.html" class="btn btn-outline btn-sm">Manage All Records</a>
+          </div>
+        </div>
+
+        <!-- Calculated KPI Statistics -->
+        <section class="kpi-grid" aria-label="Dataset Statistics">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Vehicles</span>
+            <span class="kpi-value" id="statTotalVehicles">0</span>
+            <span class="kpi-sub">Shared dataset size</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Registered</span>
+            <span class="kpi-value" id="statRegisteredVehicles">0</span>
+            <span class="kpi-sub">Verified RTO registration</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Unregistered</span>
+            <span class="kpi-value" id="statUnregisteredVehicles">0</span>
+            <span class="kpi-sub">Flagged unregistered</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Insured Vehicles</span>
+            <span class="kpi-value" style="color:var(--status-green);" id="statInsuredVehicles">0</span>
+            <span class="kpi-sub">&gt; 30 days remaining</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Expiring Soon</span>
+            <span class="kpi-value" style="color:var(--status-orange);" id="statExpiringSoon">0</span>
+            <span class="kpi-sub">≤ 30 days remaining</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Expired Insurance</span>
+            <span class="kpi-value" style="color:var(--status-red);" id="statExpiredVehicles">0</span>
+            <span class="kpi-sub">Past expiry date</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Added Recently</span>
+            <span class="kpi-value" style="color:var(--coffee-brown);" id="statRecentRecords">0</span>
+            <span class="kpi-sub">Updated in last 7 days</span>
+          </article>
+        </section>
+
+        <!-- Pure CSS / Vanilla JS Visualizations -->
+        <section class="admin-two-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Insurance Status Distribution</h2>
+                <p class="card-subtitle">Calculated dynamically from expiry dates (Pure CSS Bars)</p>
+              </div>
+            </div>
+            <div id="insuranceDistributionChart" class="css-bar-chart"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Registration Status Split</h2>
+                <p class="card-subtitle">Registered vs Unregistered vehicles</p>
+              </div>
+            </div>
+            <div class="donut-wrapper">
+              <div id="registrationDonut" class="css-donut">
+                <div class="css-donut-hole">
+                  <strong id="donutTotalCount">0</strong>
+                  <span>Vehicles</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item">
+                  <span><span class="legend-dot" style="background:var(--coffee-brown);"></span>Registered</span>
+                  <strong id="legendRegisteredCount">0</strong>
+                </div>
+                <div class="legend-item">
+                  <span><span class="legend-dot" style="background:rgba(255,255,255,0.28);"></span>Unregistered</span>
+                  <strong id="legendUnregisteredCount">0</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="admin-two-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Vehicle Records</h2>
+                <p class="card-subtitle">Latest entries synchronized to Normal User lookup</p>
+              </div>
+              <a href="pages/admin/vehicle-records.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle No.</th>
+                    <th>Type</th>
+                    <th>Registration</th>
+                    <th>Insurance</th>
+                    <th>Expiry</th>
+                    <th>Label</th>
+                  </tr>
+                </thead>
+                <tbody id="recentVehiclesTbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Dataset Updates</h2>
+                <p class="card-subtitle">Admin dataset activity log (separate from user scans)</p>
+              </div>
+            </div>
+            <ul id="adminRecentActivityList" class="activity-list"></ul>
+          </article>
+        </section>
+
+        <div class="demo-disclaimer-footer">
+          Admin modifications update the shared browser <code>localStorage</code> dataset immediately.
+          Normal Users refreshing or scanning in the same browser receive these updated records.
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

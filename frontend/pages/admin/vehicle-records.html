@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../../" />
+  <title>Vehicle Records – AutoSure AI Admin</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <a href="../../admin-dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+      <span class="admin-role-tag">Admin Dataset Portal</span>
+
+      <nav class="admin-nav">
+        <a href="../../admin-dashboard.html" class="admin-nav-link">📊 Dashboard</a>
+        <a href="dataset-upload.html" class="admin-nav-link">📁 Upload CSV Dataset</a>
+        <a href="manual-entry.html" class="admin-nav-link">✍️ Manual Vehicle Entry</a>
+        <a href="image-upload.html" class="admin-nav-link">📷 Upload Vehicle Image</a>
+        <a href="vehicle-records.html" class="admin-nav-link active">🚘 Vehicle Records</a>
+        <a href="statistics.html" class="admin-nav-link">📈 Dataset Statistics</a>
+      </nav>
+
+      <div class="admin-nav-logout">
+        <button type="button" class="btn admin-logout-btn" data-admin-logout>🚪 Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn">☰ Menu</button>
+          <div>
+            <strong>Vehicle Records Table</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);" id="adminSessionName">Administrator</div>
+          </div>
+        </div>
+        <button type="button" id="exportRecordsCsvBtn" class="btn btn-secondary btn-sm">⬇ Export CSV</button>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage Shared Vehicle Dataset</h1>
+            <p id="recordsCountLabel">Loading records...</p>
+          </div>
+          <a href="manual-entry.html" class="btn btn-primary">+ Add New Vehicle</a>
+        </div>
+
+        <section class="card">
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <input
+                type="text"
+                id="recordsSearchInput"
+                placeholder="Search vehicle no., policy, insurer..."
+              />
+              <select id="recordsStatusFilter">
+                <option value="ALL">All Insurance Statuses</option>
+                <option value="Insured">Insured</option>
+                <option value="Expiring Soon">Expiring Soon</option>
+                <option value="Expired">Expired</option>
+                <option value="No Record Found">No Record Found</option>
+              </select>
+              <select id="recordsRegFilter">
+                <option value="ALL">All Registration</option>
+                <option value="Registered">Registered</option>
+                <option value="Unregistered">Unregistered</option>
+              </select>
+              <select id="recordsSortSelect">
+                <option value="updated_desc">Sort: Recently Updated</option>
+                <option value="expiry_asc">Sort: Expiry Date (Earliest)</option>
+                <option value="expiry_desc">Sort: Expiry Date (Latest)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vehicle Number</th>
+                  <th>Vehicle Type</th>
+                  <th>Registration Status</th>
+                  <th>Insurance Status</th>
+                  <th>Expiry Date</th>
+                  <th>Insurance Company</th>
+                  <th>Last Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vehicleRecordsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="viewRecordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="viewRecordTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="viewRecordTitle">Vehicle Record Details</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="viewRecordModal">Close</button>
+      </div>
+      <div id="viewRecordBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Vehicle Modal -->
+  <div id="editRecordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editRecordTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editRecordTitle">Edit Vehicle: <span id="editPlateDisplay" class="mono"></span></h3>
+        <button type="button" class="modal-close-btn" data-close-modal="editRecordModal">Close</button>
+      </div>
+      <form id="editRecordForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="editVehicleType">Vehicle Type</label>
+          <select id="editVehicleType">
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editRegStatus">Registration Status</label>
+          <select id="editRegStatus">
+            <option value="Registered">Registered</option>
+            <option value="Unregistered">Unregistered</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editExpiryDate">Insurance Expiry Date</label>
+          <input type="date" id="editExpiryDate" />
+        </div>
+        <div class="form-group">
+          <label for="editPolicyNumber">Policy Number</label>
+          <input type="text" id="editPolicyNumber" />
+        </div>
+        <div class="form-group full-width">
+          <label for="editInsurerName">Insurance Company</label>
+          <input type="text" id="editInsurerName" />
+        </div>
+        <div class="form-group full-width">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="editUnverifiedCheck" style="width:auto;" />
+            <span>Mark as Unverified / No Record Found</span>
+          </label>
+        </div>
+        <div class="form-group full-width" id="editStatusPreview"></div>
+        <div class="form-group full-width modal-actions" style="margin-top:4px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="editRecordModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle">Confirm Deletion</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="deleteConfirmModal">Close</button>
+      </div>
+      <p>
+        Are you sure you want to permanently remove <strong id="deletePlateName" class="mono"></strong>
+        from the shared vehicle dataset?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="deleteConfirmModal">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../../js/admin-auth.js"></script>
+  <script src="../../js/vehicle-records.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+/* ==========================================================================
+   AutoSure AI - Dark Grid Role Selector & Apple Glass Authentication Styles
+   ========================================================================== */
+
+.auth-body {
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-topbar {
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(9, 12, 18, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.landing-wrapper {
+  flex: 1;
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 28px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.landing-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 42px;
+}
+
+.landing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(12px);
+  margin-bottom: 18px;
+}
+
+.landing-hero h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 35%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.landing-hero p {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  gap: 36px;
+}
+
+.role-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 21, 32, 0.68) 100%);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  padding: 40px;
+  min-height: 420px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    var(--shadow-lg),
+    0 0 36px rgba(96, 165, 250, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.role-card-admin {
+  background: linear-gradient(
+    155deg,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(16, 22, 36, 0.78) 55%,
+    rgba(99, 102, 241, 0.1) 100%
+  );
+  color: #f8fafc;
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+.role-card-admin .role-desc,
+.role-card-admin .role-features li {
+  color: #cbd5e1;
+}
+
+.role-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.role-card h2 {
+  font-size: 1.48rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.role-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.role-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 26px;
+}
+
+.role-features li {
+  font-size: 0.9rem;
+  color: #dbe4f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.role-actions .btn {
+  flex: 1;
+}
+
+/* Auth Form Container */
+.auth-container {
+  flex: 1;
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px 56px;
+}
+
+.auth-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(14, 18, 28, 0.74) 100%);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-lg);
+  padding: 42px 38px;
+}
+
+.auth-card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-card-header h1 {
+  font-size: 1.72rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 10px 0 6px;
+}
+
+.auth-card-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  gap: 10px;
+}
+
+.demo-cred-box {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.demo-cred-box strong {
+  color: #ffffff;
+}
+
+.demo-cred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.auth-footer-links {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-footer-links a {
+  font-weight: 600;
+  color: var(--accent-ice);
+}

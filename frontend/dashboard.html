@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="./" />
+  <title>Vehicle Insurance Scanner – AutoSure AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="dashboard.html" class="user-nav-link active">Home</a>
+        <a href="pages/premium-calculator.html" class="user-nav-link">Premium Calculator</a>
+        <a href="pages/health-score.html" class="user-nav-link">Health Score</a>
+        <a href="pages/history.html" class="user-nav-link">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button
+          type="button"
+          id="profileMenuTrigger"
+          class="profile-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="pages/about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="pages/contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 id="userWelcomeBanner">Vehicle Insurance Scanner</h1>
+        <p id="sharedDatasetCountNote">Loading shared demo dataset...</p>
+      </div>
+      <span class="demo-pill">Shared Browser Dataset Demo</span>
+    </div>
+
+    <div class="alert-box alert-info">
+      <strong>Frontend Demo Notice:</strong> Plate detection and insurance verification are simulated using
+      the common browser dataset maintained by Admin (<code>localStorage</code>). This is not connected to
+      official government (VAHAN) or insurance company servers.
+    </div>
+
+    <!-- Image Upload + Bulk CSV Upload -->
+    <section class="scanner-grid">
+      <!-- A. Image Upload & Plate Scanner -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Vehicle Image &amp; Plate Check</h2>
+            <p class="card-subtitle">Upload JPG, JPEG, or PNG for simulated plate extraction</p>
+          </div>
+        </div>
+
+        <div id="userImageDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload vehicle image">
+          <div class="dropzone-icon">📷</div>
+          <h3>Drag &amp; Drop Vehicle Image</h3>
+          <p>Supports JPG, JPEG, and PNG formats</p>
+          <div style="margin-top:12px;">
+            <button type="button" id="userBrowseImageBtn" class="btn btn-primary btn-sm">Browse Image</button>
+          </div>
+          <input type="file" id="userImageInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+        </div>
+
+        <div id="userImagePreviewBox" class="image-preview-box hidden">
+          <img id="userImagePreviewEl" class="image-preview-thumb" src="" alt="Uploaded vehicle preview" />
+          <div>
+            <strong style="font-size:0.88rem;color:var(--dark-brown);">Image Loaded (Demo Simulation)</strong>
+            <p id="userImageMeta" style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;"></p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <label for="extractedPlateInput">Extracted / Vehicle Registration Number (Editable)</label>
+          <div class="plate-input-row">
+            <input
+              type="text"
+              id="extractedPlateInput"
+              placeholder="e.g., MH12AB1234"
+              aria-label="Vehicle Registration Number"
+            />
+            <button type="button" id="checkInsuranceBtn" class="btn btn-dark">Check Insurance</button>
+          </div>
+        </div>
+
+        <div id="singleScanError" class="alert-box alert-error hidden" style="margin-top:12px;"></div>
+
+        <div class="quick-demo-chips">
+          <span style="font-size:0.78rem;color:var(--text-muted);align-self:center;">Try demo plates:</span>
+          <button type="button" class="chip-btn" data-demo-plate="MH12AB1234">MH12AB1234 (Insured)</button>
+          <button type="button" class="chip-btn" data-demo-plate="DL01CA9988">DL01CA9988 (Expiring)</button>
+          <button type="button" class="chip-btn" data-demo-plate="KA03MG4521">KA03MG4521 (Expired)</button>
+          <button type="button" class="chip-btn" data-demo-plate="TN09CD7741">TN09CD7741 (No Record)</button>
+        </div>
+      </article>
+
+      <!-- B. Bulk CSV Upload -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Bulk CSV Verification</h2>
+            <p class="card-subtitle">Check multiple registration numbers in one upload</p>
+          </div>
+          <button type="button" id="userDownloadSampleCsvBtn" class="btn btn-secondary btn-sm">
+            ⬇ Sample CSV
+          </button>
+        </div>
+
+        <div id="userCsvDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload CSV file">
+          <div class="dropzone-icon">📊</div>
+          <h3>Drag &amp; Drop Vehicle Numbers CSV</h3>
+          <p>Reads <code>vehicle_number</code> (or first column) and searches the shared dataset</p>
+          <div style="margin-top:12px;">
+            <button type="button" id="userBrowseCsvBtn" class="btn btn-primary btn-sm">Browse CSV</button>
+          </div>
+          <input type="file" id="userCsvInput" accept=".csv,text/csv" class="hidden" />
+        </div>
+
+        <div class="demo-cred-box" style="margin-top:16px;">
+          <strong>Status Legend:</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <span class="badge badge-insured">Insured</span>
+            <span class="badge badge-expiring">Expiring Soon</span>
+            <span class="badge badge-expired">Expired</span>
+            <span class="badge badge-norecord">No Record Found</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Single Verification Result + Recommendations -->
+    <section id="singleScanResultSection" class="card hidden" style="margin-bottom:26px;">
+      <div class="card-header">
+        <h2 class="card-title">Verification Result</h2>
+      </div>
+      <div id="singleResultBanner"></div>
+      <div id="singleRecommendationsContainer"></div>
+    </section>
+
+    <!-- Bulk CSV Results + Per-Vehicle Recommendations -->
+    <section id="userCsvResultsSection" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Bulk CSV Lookup Results</h2>
+          <p class="card-subtitle" id="userCsvSummary"></p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vehicle Number</th>
+              <th>Insurance Status</th>
+              <th>Expiry Date</th>
+              <th>Remaining Days</th>
+              <th>Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody id="userCsvResultsTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="csvPerVehicleRecommendations"></div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>

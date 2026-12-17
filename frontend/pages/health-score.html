@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../" />
+  <title>Vehicle Insurance Health Score – AutoSure AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/health-score.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="../dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="../dashboard.html" class="user-nav-link">Home</a>
+        <a href="premium-calculator.html" class="user-nav-link">Premium Calculator</a>
+        <a href="health-score.html" class="user-nav-link active">Health Score</a>
+        <a href="history.html" class="user-nav-link">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button type="button" id="profileMenuTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="../dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="healthScoreContent" class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Vehicle Insurance Health Score</h1>
+        <p>100-point assessment based on verified dataset records for your most recently scanned vehicle.</p>
+      </div>
+      <a href="../dashboard.html" class="btn btn-secondary btn-sm">Scan Another Vehicle</a>
+    </div>
+
+    <!-- Condition 1: No Vehicle Scanned -->
+    <section id="healthNoScanState" class="card empty-state-box hidden">
+      <div class="empty-state-icon">🔍</div>
+      <h2 style="color:var(--dark-brown);margin-bottom:8px;">Please scan a vehicle first.</h2>
+      <p class="card-subtitle" style="max-width:480px;margin:0 auto 20px;">
+        Health Score requires a verified vehicle scan from the Home scanner. Premium estimates alone are
+        not treated as proof of valid insurance.
+      </p>
+      <a href="../dashboard.html" class="btn btn-primary btn-lg">Go to Vehicle Scanner</a>
+    </section>
+
+    <!-- Condition 2: Insurance Info Unavailable / Unverified -->
+    <section id="healthUnverifiedState" class="card empty-state-box hidden">
+      <div class="empty-state-icon">⚠️</div>
+      <h2 style="color:var(--dark-brown);margin-bottom:8px;">
+        Health score unavailable – insurance information not verified.
+      </h2>
+      <p class="card-subtitle" style="max-width:540px;margin:0 auto 18px;">
+        Vehicle <strong id="unverifiedPlateText" class="mono"></strong> does not have verified insurance
+        expiry information in the shared Admin dataset. AutoSure AI does not generate scores from empty or
+        unverified records.
+      </p>
+      <a href="../dashboard.html" class="btn btn-primary">View Insurance Options on Home</a>
+    </section>
+
+    <!-- Valid Health Score Dashboard -->
+    <div id="healthScoreDashboard" class="hidden">
+      <section class="health-layout">
+        <article class="card score-gauge-card">
+          <span class="demo-pill">Vehicle <span id="healthPlateTitle" class="mono"></span></span>
+          <span id="healthStatusBadge" class="badge"></span>
+
+          <div id="healthCircularGauge" class="circular-progress" role="img" aria-label="Health score circular gauge">
+            <div class="circular-progress-inner">
+              <span class="circular-score-val" id="healthScoreValue">0</span>
+              <span class="circular-score-max">out of 100</span>
+            </div>
+          </div>
+
+          <p id="healthScoreSummaryText" style="font-size:0.9rem;color:var(--text-muted);"></p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Individual Score Breakdown (100 Marks)</h2>
+          </div>
+          <div id="scoreBreakdownList" class="score-breakdown-list"></div>
+        </article>
+      </section>
+
+      <section class="health-insights-grid">
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">Missing Information &amp; Warnings</h3>
+          <ul id="healthWarningsList" class="insight-list"></ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">Suggestions for Improvement</h3>
+          <ul id="healthSuggestionsList" class="insight-list"></ul>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/health-score.js"></script>
+</body>
+</html>

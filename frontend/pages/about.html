@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../" />
+  <title>About Us – AutoSure AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/history.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="../dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="../dashboard.html" class="user-nav-link">Home</a>
+        <a href="premium-calculator.html" class="user-nav-link">Premium Calculator</a>
+        <a href="health-score.html" class="user-nav-link">Health Score</a>
+        <a href="history.html" class="user-nav-link">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button type="button" id="profileMenuTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="../dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>About AutoSure AI</h1>
+        <p>Simple guide to our Automobile Insurance Management System.</p>
+      </div>
+      <a href="../dashboard.html" class="btn btn-primary btn-sm">Back to Scanner</a>
+    </div>
+
+    <section class="card" style="margin-bottom:24px;">
+      <h2 class="card-title" style="margin-bottom:10px;">What is AutoSure AI &amp; Why Is It Useful?</h2>
+      <p style="margin-bottom:12px;">
+        <strong>AutoSure AI</strong> is an easy-to-use automobile insurance management and verification
+        platform. It helps vehicle owners quickly check whether a vehicle's insurance is active, expiring
+        soon, expired, or unverified—all in one clean dashboard.
+      </p>
+      <p style="color:var(--text-muted);">
+        By combining quick number plate lookup, bulk CSV checks, a transparent premium estimator, a
+        100-point Insurance Health Score, and illustrative Indian insurer comparisons, AutoSure AI helps
+        drivers avoid policy lapses, penalties, and incomplete paperwork.
+      </p>
+    </section>
+
+    <h2 style="color:var(--dark-brown);margin-bottom:6px;">How to Use AutoSure AI Features</h2>
+    <p style="color:var(--text-muted);margin-bottom:16px;">Follow these simple steps to get the most out of the platform:</p>
+
+    <section class="about-grid">
+      <article class="guide-step-card">
+        <div class="guide-step-num">1</div>
+        <h3>Upload a Vehicle Image</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          Go to <strong>Home</strong>, drag and drop or browse a JPG, JPEG, or PNG vehicle photo. The
+          demo system previews the image and extracts a sample registration number that you can edit
+          before clicking <strong>Check Insurance</strong>.
+        </p>
+      </article>
+
+      <article class="guide-step-card">
+        <div class="guide-step-num">2</div>
+        <h3>Upload a CSV File</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          Need to verify multiple vehicles at once? Upload a CSV file containing vehicle registration
+          numbers in the <strong>Bulk CSV Verification</strong> box. You will get a full status table
+          plus insurer recommendations for any vehicle needing renewal.
+        </p>
+      </article>
+
+      <article class="guide-step-card">
+        <div class="guide-step-num">3</div>
+        <h3>Check Insurance &amp; Compare Plans</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          Results show four clear statuses: <strong>Insured</strong> (Green), <strong>Expiring Soon</strong>
+          (Orange), <strong>Expired</strong> (Red), or <strong>No Record Found</strong> (Grey). If renewal
+          is needed, browse and sort 20 sample Indian insurance providers.
+        </p>
+      </article>
+
+      <article class="guide-step-card">
+        <div class="guide-step-num">4</div>
+        <h3>Use the Premium Calculator</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          Open <strong>Premium Calculator</strong>, pick your vehicle type, fuel type, age, engine capacity,
+          IDV, and coverage plan, then click <strong>Calculate</strong> to see an illustrative breakdown,
+          sample company comparisons, and a downloadable report.
+        </p>
+      </article>
+
+      <article class="guide-step-card">
+        <div class="guide-step-num">5</div>
+        <h3>Understand Health Score</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          After scanning a vehicle, open <strong>Health Score</strong> to view a 100-point rating across
+          Validity (40), Expiry Proximity (25), Vehicle Info (15), Documents (10), and Policy Info (10),
+          along with warnings and improvement tips.
+        </p>
+      </article>
+
+      <article class="guide-step-card">
+        <div class="guide-step-num">6</div>
+        <h3>View &amp; Manage History</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">
+          Visit <strong>History</strong> to search past vehicle scans, filter by insurance status, sort by
+          date, inspect saved premium estimates, download text reports, or delete old entries.
+        </p>
+      </article>
+    </section>
+
+    <div class="demo-disclaimer-footer">
+      <strong>Note:</strong> This frontend demonstration uses browser <code>localStorage</code> and sample
+      data. It is not connected to government RTO/VAHAN servers or live insurance company APIs.
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/profile.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      AutoSure.requireUser();
+    });
+  </script>
+</body>
+</html>

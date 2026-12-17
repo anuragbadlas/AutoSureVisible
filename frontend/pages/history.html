@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="root-path" content="../" />
+  <title>History – AutoSure AI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/history.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a href="../dashboard.html" class="brand-mark">
+        <span class="brand-icon">A</span>
+        <span>AutoSure AI</span>
+      </a>
+
+      <nav id="userNavLinks" class="user-nav-links" aria-label="User Navigation">
+        <a href="../dashboard.html" class="user-nav-link">Home</a>
+        <a href="premium-calculator.html" class="user-nav-link">Premium Calculator</a>
+        <a href="health-score.html" class="user-nav-link">Health Score</a>
+        <a href="history.html" class="user-nav-link active">History</a>
+      </nav>
+
+      <div class="user-nav-right">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle">☰</button>
+        <button type="button" id="profileMenuTrigger" class="profile-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="headerUserAvatar">U</span>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="headerUserEmail">user@autosure.ai</strong>
+            <span>Normal User Account</span>
+          </div>
+          <a href="../dashboard.html" class="profile-dropdown-item" role="menuitem">🏠 Home</a>
+          <a href="about.html" class="profile-dropdown-item" role="menuitem">ℹ️ About Us</a>
+          <a href="contact.html" class="profile-dropdown-item" role="menuitem">✉️ Contact Us</a>
+          <button type="button" class="profile-dropdown-item logout-item" data-user-logout role="menuitem">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Personal Activity History</h1>
+        <p>Your private vehicle scan records and saved premium calculations (separate from Admin dataset logs).</p>
+      </div>
+    </div>
+
+    <div class="history-tabs">
+      <button type="button" id="tabScansBtn" class="btn tab-btn active">Previous Vehicle Scans</button>
+      <button type="button" id="tabCalcsBtn" class="btn tab-btn">Previous Premium Calculations</button>
+    </div>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+        <input
+          type="text"
+          id="historySearchInput"
+          placeholder="Search by Vehicle Number..."
+          style="max-width:260px;"
+        />
+        <select id="historyStatusFilter" style="width:auto;">
+          <option value="ALL">All Insurance Statuses</option>
+          <option value="Insured">Insured</option>
+          <option value="Expiring Soon">Expiring Soon</option>
+          <option value="Expired">Expired</option>
+          <option value="No Record Found">No Record Found</option>
+        </select>
+        <select id="historySortSelect" style="width:auto;">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Sort: Oldest First</option>
+        </select>
+      </div>
+
+      <!-- Scans Table -->
+      <div id="scansHistoryPanel" class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vehicle Number</th>
+              <th>Scan Date</th>
+              <th>Insurance Status</th>
+              <th>Expiry Date</th>
+              <th>Scan Method</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="scanHistoryTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Premium Calculations Table -->
+      <div id="calcsHistoryPanel" class="table-responsive hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Calculated On</th>
+              <th>Vehicle &amp; Fuel</th>
+              <th>Plan Type</th>
+              <th>Vehicle IDV</th>
+              <th>Estimated Total</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="premiumHistoryTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- View Scan Detail Modal -->
+  <div id="historyDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyDetailTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="historyDetailTitle">Scan Record Details</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="historyDetailModal">Close</button>
+      </div>
+      <div id="historyDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="historyDeleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyDeleteTitle">
+    <div class="modal-card" style="max-width:410px;">
+      <div class="modal-header">
+        <h3 id="historyDeleteTitle">Confirm Deletion</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="historyDeleteModal">Close</button>
+      </div>
+      <p>Are you sure you want to delete this record from your personal history?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="historyDeleteModal">Cancel</button>
+        <button type="button" id="confirmHistoryDeleteBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>
